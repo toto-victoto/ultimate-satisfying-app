@@ -5,8 +5,12 @@ export const GAME_LABELS = ['POP THEM', 'MAKE WAVES', 'STRETCH IT', 'PRESSURE', 
 export const GAMES_PER_BATCH = 7;
 export const FEED_BATCH_SIZE = GAMES_PER_BATCH + 1;
 
+// Temporary Pop-only visual QA; restore other IDs after approval.
+export const ACTIVE_GAMES: readonly GameKind[] = [0];
+
 function randomGame(except?: GameKind): GameKind {
-  const candidates = [0, 1, 2, 3, 4].filter((game) => game !== except) as GameKind[];
+  const filtered = ACTIVE_GAMES.filter((game) => game !== except);
+  const candidates = filtered.length ? filtered : ACTIVE_GAMES;
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
